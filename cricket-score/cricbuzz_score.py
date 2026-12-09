@@ -1,14 +1,15 @@
 
-from playwright.sync_api import sync_playwright, TimeoutError
+from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-# Change this selector after inspecting Cricbuzz
+# Replace with the selector you inspected on Cricbuzz
 SCORE_SELECTOR = "YOUR_SELECTOR"
+
 
 def capture_cricket_score(headless=False):
 
     with sync_playwright() as p:
 
-        # Launch Chromium browser
         browser = p.chromium.launch(headless=headless)
 
         page = browser.new_page(
@@ -26,23 +27,19 @@ def capture_cricket_score(headless=False):
 
             print("Waiting for live score...")
 
-            # Locate the score element
             score_element = page.locator(SCORE_SELECTOR).first
 
-            # Wait for the score to become visible
             score_element.wait_for(
                 state="visible",
                 timeout=30000
             )
 
-            # Extract score text
             score = score_element.inner_text()
 
             print("\nLive Cricket Score:")
             print("-------------------")
             print(score)
 
-            # Save screenshot
             page.screenshot(
                 path="score.png",
                 full_page=True
@@ -50,17 +47,14 @@ def capture_cricket_score(headless=False):
 
             print("\nScreenshot saved as score.png")
 
-        except TimeoutError:
+        except PlaywrightTimeoutError:
             print("\nNo live score found within 30 seconds.")
-            print("There may be no live match or the selector may be incorrect.")
+            print("Check whether a match is live or the selector is correct.")
 
-            # Save screenshot for troubleshooting
             page.screenshot(
                 path="score.png",
                 full_page=True
             )
-
-            print("Diagnostic screenshot saved as score.png")
 
         except Exception as e:
             print("An error occurred:", e)
@@ -71,8 +65,8 @@ def capture_cricket_score(headless=False):
 
 if __name__ == "__main__":
 
-    # First run: visible browser
+    # Run with visible browser
     capture_cricket_score(headless=False)
 
-    # For the second run, change to:
+    # For headless testing, use this instead:
     # capture_cricket_score(headless=True)
