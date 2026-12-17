@@ -1,0 +1,41 @@
+
+{
+  "subject": "A Tamil woman wearing a traditional Kanchipuram silk saree, drawing a kolam in a Chettinad courtyard",
+
+  "setting": {
+    "place": "Chettinad, Tamil Nadu, India",
+    "era": "Early 20th century",
+    "time_of_day": "Early morning during Margazhi"
+  },
+
+  "lighting": "Soft natural dawn light with warm highlights",
+
+  "camera": {
+    "shot": "Wide shot",
+    "lens": "35mm",
+    "angle": "Eye level"
+  },
+
+  "palette": [
+    "Terracotta red",
+    "Deep maroon",
+    "Warm gold",
+    "Earthy brown"
+  ],
+
+  "style": "Photorealistic cinematic photography with authentic Chettinad architecture, traditional wooden pillars, Athangudi tiles and culturally accurate Tamil details",
+
+  "aspect_ratio": "16:9",
+
+  "avoid": [
+    "Modern buildings",
+    "Western clothing",
+    "Incorrect Tamil cultural elements",
+    "Plastic decorations",
+    "Cartoon appearance",
+    "Distorted hands",
+    "Extra fingers",
+    "Watermarks",
+    "Unrealistic architecture"
+  ]
+}
