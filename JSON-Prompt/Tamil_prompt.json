@@ -27,6 +27,15 @@
 
   "aspect_ratio": "16:9",
 
+"motion": {
+  "subject_motion": "The woman gently draws the kolam with her right hand, while her saree moves slightly in the morning breeze",
+
+  "camera_move": "Slow cinematic push-in towards the woman and the kolam",
+
+  "duration_seconds": 5
+},
+
+
   "avoid": [
     "Modern buildings",
     "Western clothing",
